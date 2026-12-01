@@ -1,4 +1,195 @@
 {
+  "items": {
+    "121293": {
+      "icon": "inv_boot_leather_legionendgame_c_01",
+      "ilvl": 810,
+      "name": "Dreadhide Boots",
+      "quality": 2,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q2\">Dreadhide Boots</b><br /><span class=\"q i\">Item Level 810</span><br />Binds when picked up<table width=\"100%\"><tr><td>Feet</td><th>Leather</th></tr></table><span class=\"ia\">198 Armor</span><br /><span class=\"s1\">+685 [Agility or Intellect]</span><br /><span class=\"s2\">+1027 Stamina</span><br /></td></tr></table><table class=\"tooltip-table\"><tr><td><span class=\"q2 s3\">+553 Critical Strike&nbsp;</span><br /><span class=\"q2 s4\">+358 Haste&nbsp;</span><br />Durability 55 / 55<br />Requires Level 101<br />Sell Price: <span class=\"moneygold\">26</span> <span class=\"moneysilver\">49</span> <span class=\"moneycopper\">71</span></td></tr></table>"
+    },
+    "124124": {
+      "icon": "inv_blood-of-sargeras",
+      "ilvl": 110,
+      "name": "Blood of Sargeras",
+      "quality": 3,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q3\">Blood of Sargeras</b><br /><span class=\"q i\">Item Level 110</span><br />Binds when picked up<br /><span class=\"toycolor\">Crafting Reagent</span><table width=\"100%\"><tr><td></td></tr></table></td></tr></table><table class=\"tooltip-table\"><tr><td>Max Stack: 200<br />Sell Price: <span class=\"moneygold\">1</span> <span class=\"moneysilver\">25</span> </td></tr></table>"
+    },
+    "134236": {
+      "icon": "inv_bracer_leather_legionendgame_c_01",
+      "ilvl": 810,
+      "name": "Brinewashed Leather Bracers",
+      "quality": 2,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q2\">Brinewashed Leather Bracers</b><br /><span class=\"q i\">Item Level 810</span><br />Binds when picked up<table width=\"100%\"><tr><td>Wrist</td><th>Leather</th></tr></table><span class=\"ia\">126 Armor</span><br /><span class=\"s1\">+514 [Agility or Intellect]</span><br /><span class=\"s2\">+771 Stamina</span><br /></td></tr></table><table class=\"tooltip-table\"><tr><td><span class=\"q2 s3\">+401 Mastery&nbsp;</span><br /><span class=\"q2 s4\">+283 Versatility&nbsp;</span><br />Durability 40 / 40<br />Requires Level 101<br />Sell Price: <span class=\"moneygold\">17</span> <span class=\"moneysilver\">95</span> <span class=\"moneycopper\">52</span></td></tr></table>"
+    },
+    "136037": {
+      "icon": "spell_holy_championsbond",
+      "ilvl": 810,
+      "name": "Vindictive Combatant's Accolade of Dominance",
+      "quality": 3,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q3\">Vindictive Combatant's Accolade of Dominance</b><br /><b class=\"dsc q2\" style=\"font-size:12px\">Legion Season 1</b><br /><span class=\"q i\">Item Level 810</span><br />Binds when picked up<br />Unique-Equipped<table width=\"100%\"><tr><td>Trinket</td><th></th></tr></table><span class=\"s1\">+868 Intellect</span><br /></td></tr></table><table class=\"tooltip-table\"><tr><td>Requires Level 110<br />Sell Price: <span class=\"moneygold\">35</span> <span class=\"moneysilver\">82</span> <span class=\"moneycopper\">76</span></td></tr></table>"
+    },
+    "137561": {
+      "icon": "inv_legion_cache_hightmountaintribes",
+      "ilvl": 110,
+      "name": "Highmountain Tribute",
+      "quality": 3,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q3\">Highmountain Tribute</b><br /><span class=\"q i\">Item Level 110</span><br />Binds when picked up<br /></td></tr></table><table class=\"tooltip-table\"><tr><td><span class=\"q2\">&lt;Right Click to Open&gt;</span></td></tr></table>"
+    },
+    "137562": {
+      "icon": "inv_legion_cache_valajar",
+      "ilvl": 110,
+      "name": "Valarjar Cache",
+      "quality": 3,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q3\">Valarjar Cache</b><br /><span class=\"q i\">Item Level 110</span><br />Binds when picked up<br /></td></tr></table><table class=\"tooltip-table\"><tr><td><span class=\"q2\">&lt;Right Click to Open&gt;</span></td></tr></table>"
+    },
+    "137563": {
+      "icon": "inv_legion_cache_courtoffarnodis",
+      "ilvl": 110,
+      "name": "Farondis Lockbox",
+      "quality": 3,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q3\">Farondis Lockbox</b><br /><span class=\"q i\">Item Level 110</span><br />Binds when picked up<br /></td></tr></table><table class=\"tooltip-table\"><tr><td><span class=\"q\">\"The ornate and complicated-looking lock is not actually latched.\"</span><br /><span class=\"q2\">&lt;Right Click to Open&gt;</span></td></tr></table>"
+    },
+    "138785": {
+      "icon": "achievement_challengemode_everbloom_gold",
+      "ilvl": 110,
+      "name": "Adventurer's Resounding Glory",
+      "quality": 3,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q3\">Adventurer's Resounding Glory</b><br /><b class=\"dsc q2\" style=\"font-size:12px\">Artifact Power</b><br /><span class=\"q i\">Item Level 110</span><br />Binds when picked up<br /></td></tr></table><table class=\"tooltip-table\"><tr><td><span class=\"q2\">Use: Grants 400 Artifact Power to your currently equipped Artifact.</span><br /></td></tr></table>"
+    },
+    "139511": {
+      "icon": "trade_archaeology_dwarf_runestone",
+      "ilvl": 110,
+      "name": "Hallowed Runestone",
+      "quality": 2,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q2\">Hallowed Runestone</b><br /><b class=\"dsc q2\" style=\"font-size:12px\">Artifact Power</b><br /><span class=\"q i\">Item Level 110</span><br />Binds when picked up<br /></td></tr></table><table class=\"tooltip-table\"><tr><td><span class=\"q2\">Use: Grants 250 Artifact Power to your currently equipped Artifact.<br /></span><br /></td></tr></table>"
+    },
+    "139609": {
+      "icon": "inv_wand_07",
+      "ilvl": 110,
+      "name": "Depleted Cadet's Wand",
+      "quality": 2,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q2\">Depleted Cadet's Wand</b><br /><b class=\"dsc q2\" style=\"font-size:12px\">Artifact Power</b><br /><span class=\"q i\">Item Level 110</span><br />Binds when picked up<br /></td></tr></table><table class=\"tooltip-table\"><tr><td><span class=\"q2\">Use: Grants 235 Artifact Power to your currently equipped Artifact.<br /></span><br /></td></tr></table>"
+    },
+    "140322": {
+      "icon": "inv_inscription_crane",
+      "ilvl": 110,
+      "name": "Trainer's Insight",
+      "quality": 2,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q2\">Trainer's Insight</b><br /><b class=\"dsc q2\" style=\"font-size:12px\">Artifact Power</b><br /><span class=\"q i\">Item Level 110</span><br />Binds when picked up<br /></td></tr></table><table class=\"tooltip-table\"><tr><td><span class=\"q2\">Use: Grants 100 Artifact Power to your currently equipped Artifact.<br /></span><br /></td></tr></table>"
+    },
+    "140437": {
+      "icon": "inv_jewelry_trinket_05",
+      "ilvl": 680,
+      "name": "Tombweed Bloom",
+      "quality": 3,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q3\">Tombweed Bloom</b><br /><span class=\"q i\">Item Level 680</span><br />Binds when picked up<br />Relic Enhancement<br /></td></tr></table><table class=\"tooltip-table\"><tr><td>Sell Price: <span class=\"moneygold\">19</span> <span class=\"moneysilver\">34</span> <span class=\"moneycopper\">29</span></td></tr></table>"
+    },
+    "141263": {
+      "icon": "inv_misc_idol_01",
+      "ilvl": 810,
+      "name": "Stonedark Idol",
+      "quality": 2,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q2\">Stonedark Idol</b><br /><span class=\"q i\">Item Level 810</span><br />Binds when picked up<br />Relic Enhancement<br /></td></tr></table><table class=\"tooltip-table\"><tr><td>Requires Level 101<br />Sell Price: <span class=\"moneygold\">20</span> <span class=\"moneysilver\">37</span> <span class=\"moneycopper\">12</span></td></tr></table>"
+    },
+    "141703": {
+      "icon": "inv_weapon_shortblade_28",
+      "ilvl": 110,
+      "name": "Witch-Harpy Talon",
+      "quality": 2,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q2\">Witch-Harpy Talon</b><br /><b class=\"dsc q2\" style=\"font-size:12px\">Artifact Power</b><br /><span class=\"q i\">Item Level 110</span><br />Binds when picked up<br /></td></tr></table><table class=\"tooltip-table\"><tr><td><span class=\"q2\">Use: Grants 190 Artifact Power to your currently equipped Artifact.<br /></span><br /></td></tr></table>"
+    },
+    "141704": {
+      "icon": "inv_misc_stonetablet_03",
+      "ilvl": 110,
+      "name": "Forgotten Offering",
+      "quality": 2,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q2\">Forgotten Offering</b><br /><b class=\"dsc q2\" style=\"font-size:12px\">Artifact Power</b><br /><span class=\"q i\">Item Level 110</span><br />Binds when picked up<br /></td></tr></table><table class=\"tooltip-table\"><tr><td><span class=\"q2\">Use: Grants 210 Artifact Power to your currently equipped Artifact.<br /></span><br /></td></tr></table>"
+    },
+    "141706": {
+      "icon": "trade_archaeology_kaldoreiwindchimes",
+      "ilvl": 110,
+      "name": "Carved Oaken Windchimes",
+      "quality": 2,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q2\">Carved Oaken Windchimes</b><br /><b class=\"dsc q2\" style=\"font-size:12px\">Artifact Power</b><br /><span class=\"q i\">Item Level 110</span><br />Binds when picked up<br /></td></tr></table><table class=\"tooltip-table\"><tr><td><span class=\"q2\">Use: Grants 210 Artifact Power to your currently equipped Artifact.<br /></span><br /></td></tr></table>"
+    },
+    "141859": {
+      "icon": "ability_warrior_challange",
+      "ilvl": 110,
+      "name": "Soldier's Splendor",
+      "quality": 3,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q3\">Soldier's Splendor</b><br /><b class=\"dsc q2\" style=\"font-size:12px\">Artifact Power</b><br /><span class=\"q i\">Item Level 110</span><br />Binds when picked up<br /></td></tr></table><table class=\"tooltip-table\"><tr><td><span class=\"q2\">Use: Grants 250 Artifact Power to your currently equipped Artifact.<br /></span><br /></td></tr></table>"
+    },
+    "141921": {
+      "icon": "inv_misc_monsterscales_19",
+      "ilvl": 110,
+      "name": "Dessicated Blue Dragonscale",
+      "quality": 2,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q2\">Dessicated Blue Dragonscale</b><br /><b class=\"dsc q2\" style=\"font-size:12px\">Artifact Power</b><br /><span class=\"q i\">Item Level 110</span><br />Binds when picked up<br /></td></tr></table><table class=\"tooltip-table\"><tr><td><span class=\"q2\">Use: Grants 170 Artifact Power to your currently equipped Artifact.<br /></span><br /></td></tr></table>"
+    },
+    "141923": {
+      "icon": "inv_staff_21",
+      "ilvl": 110,
+      "name": "Petrified Axe Haft",
+      "quality": 2,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q2\">Petrified Axe Haft</b><br /><b class=\"dsc q2\" style=\"font-size:12px\">Artifact Power</b><br /><span class=\"q i\">Item Level 110</span><br />Binds when picked up<br /></td></tr></table><table class=\"tooltip-table\"><tr><td><span class=\"q2\">Use: Grants 195 Artifact Power to your currently equipped Artifact.<br /></span><br /></td></tr></table>"
+    },
+    "141925": {
+      "icon": "inv_misc_herb_fireweedbranch",
+      "ilvl": 110,
+      "name": "Pruned Nightmare Shoot",
+      "quality": 2,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q2\">Pruned Nightmare Shoot</b><br /><b class=\"dsc q2\" style=\"font-size:12px\">Artifact Power</b><br /><span class=\"q i\">Item Level 110</span><br />Binds when picked up<br /></td></tr></table><table class=\"tooltip-table\"><tr><td><span class=\"q2\">Use: Grants 190 Artifact Power to your currently equipped Artifact.<br /></span><br /></td></tr></table>"
+    },
+    "141927": {
+      "icon": "achievement_faction_klaxxi",
+      "ilvl": 110,
+      "name": "Burrowing Worm Mandible",
+      "quality": 2,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q2\">Burrowing Worm Mandible</b><br /><b class=\"dsc q2\" style=\"font-size:12px\">Artifact Power</b><br /><span class=\"q i\">Item Level 110</span><br />Binds when picked up<br /></td></tr></table><table class=\"tooltip-table\"><tr><td><span class=\"q2\">Use: Grants 180 Artifact Power to your currently equipped Artifact.<br /></span><br /></td></tr></table>"
+    },
+    "141928": {
+      "icon": "inv_misc_2h_harpoon_b_01",
+      "ilvl": 110,
+      "name": "Reaver's Harpoon Head",
+      "quality": 2,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q2\">Reaver's Harpoon Head</b><br /><b class=\"dsc q2\" style=\"font-size:12px\">Artifact Power</b><br /><span class=\"q i\">Item Level 110</span><br />Binds when picked up<br /></td></tr></table><table class=\"tooltip-table\"><tr><td><span class=\"q2\">Use: Grants 185 Artifact Power to your currently equipped Artifact.<br /></span><br /></td></tr></table>"
+    },
+    "141929": {
+      "icon": "ability_priest_angelicfeather",
+      "ilvl": 110,
+      "name": "Hippogryph Plumage",
+      "quality": 2,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q2\">Hippogryph Plumage</b><br /><b class=\"dsc q2\" style=\"font-size:12px\">Artifact Power</b><br /><span class=\"q i\">Item Level 110</span><br />Binds when picked up<br /></td></tr></table><table class=\"tooltip-table\"><tr><td><span class=\"q2\">Use: Grants 220 Artifact Power to your currently equipped Artifact.<br /></span><br /></td></tr></table>"
+    },
+    "141956": {
+      "icon": "inv_misc_book_08",
+      "ilvl": 110,
+      "name": "Rotten Spellbook",
+      "quality": 2,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q2\">Rotten Spellbook</b><br /><b class=\"dsc q2\" style=\"font-size:12px\">Artifact Power</b><br /><span class=\"q i\">Item Level 110</span><br />Binds when picked up<br /></td></tr></table><table class=\"tooltip-table\"><tr><td><span class=\"q2\">Use: Grants 200 Artifact Power to your currently equipped Artifact.<br /></span><br /><span class=\"q\">\"A remnant of the Scourge invasion, the corruption of Arthas' forces has tainted this tome forever.\"</span></td></tr></table>"
+    },
+    "142002": {
+      "icon": "inv_misc_monsterscales_07",
+      "ilvl": 110,
+      "name": "Dragonscale of the Earth Aspect",
+      "quality": 3,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q3\">Dragonscale of the Earth Aspect</b><br /><b class=\"dsc q2\" style=\"font-size:12px\">Artifact Power</b><br /><span class=\"q i\">Item Level 110</span><br />Binds when picked up<br /></td></tr></table><table class=\"tooltip-table\"><tr><td><span class=\"q2\">Use: Grants 400 Artifact Power to your currently equipped Artifact.<br /></span><br /></td></tr></table>"
+    },
+    "142003": {
+      "icon": "inv_qirajidol_rebirth",
+      "ilvl": 110,
+      "name": "Talisman of the Ascended",
+      "quality": 3,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q3\">Talisman of the Ascended</b><br /><b class=\"dsc q2\" style=\"font-size:12px\">Artifact Power</b><br /><span class=\"q i\">Item Level 110</span><br />Binds when picked up<br /></td></tr></table><table class=\"tooltip-table\"><tr><td><span class=\"q2\">Use: Grants 400 Artifact Power to your currently equipped Artifact.<br /></span><br /><span class=\"q\">\"Possessions of those whom Odyn has welcomed to the Halls of Valor are prized by all Vrykul.\"</span></td></tr></table>"
+    },
+    "142004": {
+      "icon": "inv_relics_libramoftruth",
+      "ilvl": 110,
+      "name": "Nar'thalas Research Tome",
+      "quality": 3,
+      "tooltip": "<table class=\"tooltip-table\"><tr><td><b class=\"q3\">Nar'thalas Research Tome</b><br /><b class=\"dsc q2\" style=\"font-size:12px\">Artifact Power</b><br /><span class=\"q i\">Item Level 110</span><br />Binds when picked up<br /></td></tr></table><table class=\"tooltip-table\"><tr><td><span class=\"q2\">Use: Grants 400 Artifact Power to your currently equipped Artifact.<br /></span><br /><span class=\"q\">\"A collection of the work of many of the brightest minds to pass through the Academy's gates.\"</span></td></tr></table>"
+    }
+  },
   "quests": [
     {
       "ends": 1796125680,
@@ -510,5 +701,5 @@
       }
     }
   ],
-  "updated": 1796111305
+  "updated": 1796112305
 }
