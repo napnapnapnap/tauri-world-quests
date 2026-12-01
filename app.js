@@ -1,0 +1,227 @@
+// World quests page: reads worldquests.json (the running quests) and
+// zones.json (quest -> zone, from the 7.3.5 DB2 tables), and shows the running quests
+// by zone with a live countdown. Quest names and tooltips come from Wowhead.
+
+const REFRESH_MS = 5 * 60 * 1000;
+const STALE_SECS = 2 * 3600;
+const SOON_SECS = 3600;
+
+const TEXT = {
+  en: {
+    title: "World quests",
+    summary: (n, z) => `${n} running in ${z} zone${z === 1 ? "" : "s"}`,
+    boss: "World boss this week",
+    other: "Other",
+    quest: (id) => `Quest ${id}`,
+    updated: (ago) => `Updated ${ago} ago`,
+    stale: (ago) => `The data may be out of date: the last update was ${ago} ago.`,
+    waiting: "Waiting for the first update.",
+    empty: "No world quest is running.",
+    error: "Couldn't load the world quests. Try again in a moment.",
+    credits: "Names and tooltips: Wowhead",
+    units: { d: "d", h: "h", m: "min" },
+  },
+  fr: {
+    title: "Expéditions",
+    summary: (n, z) => `${n} en cours dans ${z} zone${z > 1 ? "s" : ""}`,
+    boss: "Boss mondial de la semaine",
+    other: "Autres",
+    quest: (id) => `Quête ${id}`,
+    updated: (ago) => `Mis à jour il y a ${ago}`,
+    stale: (ago) => `Les données sont peut-être obsolètes : dernière mise à jour il y a ${ago}.`,
+    waiting: "En attente de la première mise à jour.",
+    empty: "Aucune expédition en cours.",
+    error: "Impossible de charger les expéditions. Réessayez dans un instant.",
+    credits: "Noms et infobulles : Wowhead",
+    units: { d: "j", h: "h", m: "min" },
+  },
+};
+
+let lang = pickLanguage();
+let zones = null;
+let data = null;
+let failed = false;
+
+function pickLanguage() {
+  try {
+    const saved = localStorage.getItem("lang");
+    if (saved && TEXT[saved]) return saved;
+  } catch (_) {}
+  return (navigator.language || "").toLowerCase().startsWith("fr") ? "fr" : "en";
+}
+
+function setLanguage(next) {
+  lang = next;
+  try { localStorage.setItem("lang", next); } catch (_) {}
+  render();
+}
+
+function now() {
+  return Math.floor(Date.now() / 1000);
+}
+
+function duration(secs) {
+  const u = TEXT[lang].units;
+  const d = Math.floor(secs / 86400);
+  const h = Math.floor((secs % 86400) / 3600);
+  const m = Math.floor((secs % 3600) / 60);
+  if (d > 0) return `${d} ${u.d} ${h} ${u.h}`;
+  if (h > 0) return `${h} ${u.h} ${String(m).padStart(2, "0")}`;
+  return `${Math.max(m, 1)} ${u.m}`;
+}
+
+function wowheadUrl(id) {
+  return lang === "fr"
+    ? `https://www.wowhead.com/fr/quest=${id}`
+    : `https://www.wowhead.com/quest=${id}`;
+}
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") node.className = v;
+    else node.setAttribute(k, v);
+  }
+  for (const c of children) node.append(c);
+  return node;
+}
+
+function questLink(id) {
+  return el("a", { href: wowheadUrl(id), target: "_blank", rel: "noopener" }, TEXT[lang].quest(id));
+}
+
+function timeLeft(ends) {
+  const left = ends - now();
+  return el("span", { class: left < SOON_SECS ? "left soon" : "left", "data-ends": String(ends) }, duration(left));
+}
+
+function zoneOf() {
+  const map = new Map();
+  for (const z of zones?.zones || []) for (const q of z.quests) map.set(q, z.id);
+  return map;
+}
+
+function render() {
+  const t = TEXT[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.getElementById("title").textContent = t.title;
+  document.getElementById("credits").textContent = t.credits;
+  for (const b of document.querySelectorAll(".lang button")) {
+    b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+  }
+
+  const content = document.getElementById("content");
+  const summary = document.getElementById("summary");
+  const banner = document.getElementById("banner");
+  const updated = document.getElementById("updated");
+  content.replaceChildren();
+  summary.textContent = "";
+  banner.hidden = true;
+  updated.textContent = "";
+
+  if (!data) {
+    content.append(el("p", { class: "muted" }, failed ? t.error : "…"));
+    return;
+  }
+  if (!data.updated) {
+    content.append(el("p", { class: "muted" }, t.waiting));
+    return;
+  }
+
+  const age = now() - data.updated;
+  updated.textContent = t.updated(duration(Math.max(age, 60)));
+  if (age > STALE_SECS) {
+    banner.textContent = t.stale(duration(age));
+    banner.hidden = false;
+  }
+  if (failed) {
+    banner.textContent = t.error;
+    banner.hidden = false;
+  }
+
+  const running = (data.quests || []).filter((q) => q.ends > now());
+  if (running.length === 0) {
+    content.append(el("p", { class: "muted" }, t.empty));
+    return;
+  }
+
+  for (const q of running.filter((q) => q.boss)) {
+    content.append(el("section", { class: "boss" },
+      el("div", { class: "label" }, t.boss),
+      el("div", { class: "name" }, q.boss),
+      el("div", { class: "row" }, questLink(q.id), timeLeft(q.ends))));
+  }
+
+  const where = zoneOf();
+  const groups = new Map();
+  for (const q of running.filter((q) => !q.boss)) {
+    const z = where.get(q.id) ?? 0;
+    if (!groups.has(z)) groups.set(z, []);
+    groups.get(z).push(q);
+  }
+  const order = [...(zones?.zones || []).map((z) => z.id), 0];
+  const names = new Map((zones?.zones || []).map((z) => [z.id, z[lang] || z.en]));
+
+  const grid = el("div", { class: "zones" });
+  for (const id of order) {
+    const quests = groups.get(id);
+    if (!quests) continue;
+    quests.sort((a, b) => a.ends - b.ends);
+    grid.append(el("section", { class: "zone" },
+      el("h2", {}, names.get(id) || t.other, el("span", { class: "count" }, String(quests.length))),
+      el("ul", {}, ...quests.map((q) => el("li", {}, questLink(q.id), timeLeft(q.ends))))));
+  }
+  content.append(grid);
+  summary.textContent = t.summary(running.length, groups.size);
+
+  refreshWowhead();
+}
+
+function refreshWowhead() {
+  try {
+    if (window.WH?.Tooltips?.refreshLinks) window.WH.Tooltips.refreshLinks();
+    else if (window.$WowheadPower?.refreshLinks) window.$WowheadPower.refreshLinks();
+  } catch (_) {}
+}
+
+function tick() {
+  for (const node of document.querySelectorAll("[data-ends]")) {
+    const left = Number(node.dataset.ends) - now();
+    if (left <= 0) {
+      node.closest("li")?.remove();
+      continue;
+    }
+    node.textContent = duration(left);
+    node.classList.toggle("soon", left < SOON_SECS);
+  }
+}
+
+async function load() {
+  try {
+    const bust = `?t=${Date.now()}`;
+    const [z, d] = await Promise.all([
+      zones ? Promise.resolve(zones) : fetch("zones.json").then((r) => r.json()),
+      fetch(`worldquests.json${bust}`, { cache: "no-store" }).then((r) => {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      }),
+    ]);
+    zones = z;
+    data = d;
+    failed = false;
+  } catch (_) {
+    failed = true;
+  }
+  render();
+}
+
+for (const b of document.querySelectorAll(".lang button")) {
+  b.addEventListener("click", () => setLanguage(b.dataset.lang));
+}
+// Wowhead's script loads after this one; rename the links once it's there.
+window.addEventListener("load", refreshWowhead);
+
+load();
+setInterval(load, REFRESH_MS);
+setInterval(tick, 30 * 1000);

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Legion World Quests</title>
+  <meta name="description" content="Legion world quests running now, by zone, with the time left.">
+  <link rel="stylesheet" href="style.css">
+  <script>const whTooltips = { colorLinks: true, iconizeLinks: true, renameLinks: true };</script>
+  <script src="https://wow.zamimg.com/js/tooltips.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1 id="title">World quests</h1>
+      <p id="summary" class="muted"></p>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" title="English" aria-label="English">
+        <svg viewBox="0 0 60 30" aria-hidden="true">
+          <clipPath id="uk"><path d="M0 0v30h60V0z"/></clipPath>
+          <clipPath id="ukt"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath>
+          <g clip-path="url(#uk)">
+            <path d="M0 0v30h60V0z" fill="#012169"/>
+            <path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/>
+            <path d="M0 0l60 30m0-30L0 30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/>
+            <path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/>
+            <path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/>
+          </g>
+        </svg>
+      </button>
+      <button type="button" data-lang="fr" title="Français" aria-label="Français">
+        <svg viewBox="0 0 3 2" aria-hidden="true">
+          <path fill="#002654" d="M0 0h1v2H0z"/>
+          <path fill="#fff" d="M1 0h1v2H1z"/>
+          <path fill="#CE1126" d="M2 0h1v2H2z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main id="content">
+    <p class="muted" id="loading">…</p>
+  </main>
+
+  <footer class="muted">
+    <span id="updated"></span>
+    <span id="credits"></span>
+  </footer>
+</body>
+</html>
