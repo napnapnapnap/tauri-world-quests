@@ -112,6 +112,30 @@ h2 .count { color: var(--muted); font-weight: normal; font-size: .9rem; }
 .choice-label { color: var(--muted); font-size: .8rem; }
 .currency-icon { margin-right: 4px; border-radius: 3px; border: 1px solid #000; box-shadow: 0 0 0 1px #5a5040; }
 .currency-icon[hidden] { display: none; }
+
+.item-link { display: inline-flex; align-items: center; gap: 4px; }
+.item-link img { border: 1px solid #555; border-radius: 3px; background: #000; }
+.item-link .ilvl { color: var(--muted); font-size: .78rem; }
+
+.item-tooltip {
+  position: fixed; z-index: 50; width: 320px; max-width: calc(100vw - 16px); pointer-events: none;
+  padding: 10px 12px; border: 1px solid #4a4f5c; border-radius: 6px;
+  background: rgba(8, 12, 24, .96); color: #fff; font-size: 13px; line-height: 1.35;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .45);
+}
+.item-tooltip[hidden] { display: none; }
+.item-tooltip table { border-collapse: collapse; width: 100%; }
+.item-tooltip td, .item-tooltip th { padding: 0; text-align: left; vertical-align: top; font-weight: normal; }
+.item-tooltip th { text-align: right; }
+.item-tooltip b { font-size: 14px; }
+.item-tooltip .t-q, .item-tooltip .t-i { color: #ffd100; }
+.item-tooltip .t-q0 { color: #9d9d9d; } .item-tooltip .t-q1 { color: #fff; } .item-tooltip .t-q2 { color: #1eff00; }
+.item-tooltip .t-q3 { color: #0070dd; } .item-tooltip .t-q4 { color: #a335ee; } .item-tooltip .t-q5 { color: #ff8000; }
+.item-tooltip .t-q6 { color: #e6cc80; } .item-tooltip .t-q7 { color: #00ccff; }
+.item-tooltip .t-moneygold::after { content: " g"; color: #ffd100; }
+.item-tooltip .t-moneysilver::after { content: " s"; color: #c0c0c0; }
+.item-tooltip .t-moneycopper::after { content: " c"; color: #c7743b; }
+.item-tooltip .note { margin: 6px 0 0; color: #94a3b8; font-size: 11px; }
 .left { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--muted); font-size: .9rem; }
 .left.soon { color: var(--soon); font-weight: 600; }
 

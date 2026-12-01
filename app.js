@@ -1,7 +1,8 @@
 // World quests page: reads worldquests.json (the running quests) and
 // zones.json (quest -> zone, from the 7.3.5 DB2 tables), and shows the running quests
-// by zone with a live countdown and their rewards. Quest and reward names, icons and
-// tooltips come from Wowhead.
+// by zone with a live countdown and their rewards. Quest names and currency icons come from
+// Wowhead; items from Tauri's Legion database (legion-shoot), with the item level and quality
+// their bonus IDs give (bonuses.json, from the 7.3.5 ItemBonus table).
 
 const REFRESH_MS = 5 * 60 * 1000;
 const STALE_SECS = 2 * 3600;
@@ -20,7 +21,9 @@ const TEXT = {
     waiting: "Waiting for the first update.",
     empty: "No world quest is running.",
     error: "Couldn't load the world quests. Try again in a moment.",
-    credits: "Names, icons and tooltips: Wowhead",
+    credits: "Quests: Wowhead · Items: legion-shoot.tauri.hu",
+    itemLevel: (n) => `Item Level ${n}`,
+    baseStats: (n) => `Stats shown for item level ${n}.`,
     units: { d: "d", h: "h", m: "min" },
     gold: "g",
     choice: "one of",
@@ -37,7 +40,9 @@ const TEXT = {
     waiting: "En attente de la première mise à jour.",
     empty: "Aucune expédition en cours.",
     error: "Impossible de charger les expéditions. Réessayez dans un instant.",
-    credits: "Noms, icônes et infobulles : Wowhead",
+    credits: "Quêtes : Wowhead · Objets : legion-shoot.tauri.hu",
+    itemLevel: (n) => `Niveau d’objet ${n}`,
+    baseStats: (n) => `Caractéristiques affichées au niveau d’objet ${n}.`,
     units: { d: "j", h: "h", m: "min" },
     gold: "po",
     choice: "au choix",
@@ -46,6 +51,7 @@ const TEXT = {
 
 let lang = pickLanguage();
 let zones = null;
+let bonuses = null;
 let data = null;
 let failed = false;
 
@@ -125,7 +131,114 @@ function currencyIcon(id) {
   return currencyIcons.get(id);
 }
 
+const ITEM_DB = "https://legion-shoot.tauri.hu/?item=";
+const ICONS = "https://legion-static.tauri.hu/images/icons/medium";
+const QUALITY = ["#9d9d9d", "#ffffff", "#1eff00", "#0070dd", "#a335ee", "#ff8000", "#e6cc80", "#00ccff"];
+
+// Item level and quality after the bonus IDs a world quest rolled: item levels add up, the
+// highest quality wins.
+function rolled(tip, bonus) {
+  let ilvl = tip.ilvl;
+  let quality = tip.quality;
+  for (const b of Array.isArray(bonus) ? bonus : []) {
+    if (ilvl && bonuses?.ilvl?.[b]) ilvl += bonuses.ilvl[b];
+    if (bonuses?.quality?.[b]) quality = Math.max(quality, bonuses.quality[b]);
+  }
+  return { ilvl, quality };
+}
+
+// The database's tooltip HTML, keeping only text, line breaks and its formatting classes,
+// renamed with a `t-` prefix so other stylesheets (Wowhead's) can't restyle them.
+const TAGS = new Set(["TABLE", "TBODY", "TR", "TD", "TH", "B", "SPAN", "BR", "DIV", "SMALL"]);
+const CLASS = /^(q\d?|s\d+|i|ia|dsc|tooltip-table|money(gold|silver|copper))$/;
+
+function safeTooltip(html) {
+  const doc = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html");
+  const copy = (node) => {
+    if (node.nodeType === Node.TEXT_NODE) return document.createTextNode(node.textContent);
+    if (node.nodeType !== Node.ELEMENT_NODE) return null;
+    const kids = [...node.childNodes].map(copy).filter(Boolean);
+    if (!TAGS.has(node.tagName)) {
+      const frag = document.createDocumentFragment();
+      frag.append(...kids);
+      return frag;
+    }
+    const out = document.createElement(node.tagName.toLowerCase());
+    const classes = (node.getAttribute("class") || "").split(/\s+/).filter((c) => CLASS.test(c));
+    if (classes.length) out.className = classes.map((c) => `t-${c}`).join(" ");
+    out.append(...kids);
+    return out;
+  };
+  return copy(doc.body.firstChild);
+}
+
+const tooltipBox = el("div", { class: "item-tooltip", role: "tooltip", hidden: "" });
+document.body.append(tooltipBox);
+
+function showTooltip(tip, bonus, event) {
+  const t = TEXT[lang];
+  const { ilvl, quality } = rolled(tip, bonus);
+  const body = safeTooltip(tip.tooltip);
+  const name = body.querySelector("b");
+  if (name) name.style.color = QUALITY[quality] || "";
+  for (const span of body.querySelectorAll("span.t-i")) {
+    if (/\d/.test(span.textContent) && ilvl) span.textContent = t.itemLevel(ilvl);
+  }
+  tooltipBox.replaceChildren(body);
+  if (ilvl && tip.ilvl && ilvl !== tip.ilvl) tooltipBox.append(el("p", { class: "note" }, t.baseStats(tip.ilvl)));
+  tooltipBox.hidden = false;
+  moveTooltip(event);
+}
+
+function moveTooltip(event) {
+  if (tooltipBox.hidden) return;
+  const pad = 14;
+  const w = tooltipBox.offsetWidth;
+  const h = tooltipBox.offsetHeight;
+  const x = Math.min(event.clientX + pad, window.innerWidth - w - 8);
+  const below = event.clientY + pad;
+  const y = below + h <= window.innerHeight - 8 ? below : Math.max(8, event.clientY - pad - h);
+  tooltipBox.style.left = `${Math.max(8, x)}px`;
+  tooltipBox.style.top = `${y}px`;
+}
+
+function hideTooltip() {
+  tooltipBox.hidden = true;
+}
+
+function itemLink(id, qty, bonus) {
+  const tip = data?.items?.[id];
+  if (!tip) return null;
+  const { ilvl, quality } = rolled(tip, bonus);
+  const link = el("a", {
+    href: `${ITEM_DB}${id}`,
+    target: "_blank",
+    rel: "noopener",
+    class: "reward-link item-link",
+    "aria-label": ilvl ? `${tip.name} (${ilvl})` : tip.name,
+  });
+  const icon = el("img", { src: `${ICONS}/${tip.icon}.png`, alt: "", width: "20", height: "20", loading: "lazy" });
+  icon.style.borderColor = QUALITY[quality] || "";
+  icon.addEventListener("error", () => { icon.style.visibility = "hidden"; });
+  link.append(icon);
+  if (qty > 1) link.append(`×${qty.toLocaleString(lang)}`);
+  if (ilvl && Array.isArray(bonus) && bonus.length) link.append(el("span", { class: "ilvl" }, String(ilvl)));
+  link.addEventListener("mouseenter", (e) => showTooltip(tip, bonus, e));
+  link.addEventListener("mousemove", moveTooltip);
+  link.addEventListener("mouseleave", hideTooltip);
+  link.addEventListener("focus", (e) => {
+    const r = link.getBoundingClientRect();
+    showTooltip(tip, bonus, { clientX: r.left, clientY: r.bottom });
+  });
+  link.addEventListener("blur", hideTooltip);
+  return link;
+}
+
 function rewardItem(kind, [id, qty, bonus]) {
+  if (kind === "item") {
+    const link = itemLink(id, qty, bonus);
+    if (link) return el("span", { class: "reward" }, link);
+  }
   const text = qty > 1 ? `×${qty.toLocaleString(lang)}` : "\u200b";
   const span = el("span", { class: "reward" }, wowheadLink(kind, id, text, bonus));
   if (kind === "currency") {
@@ -174,6 +287,7 @@ function zoneOf() {
 
 function render() {
   const t = TEXT[lang];
+  hideTooltip();
   document.documentElement.lang = lang;
   document.title = t.title;
   document.getElementById("title").textContent = t.title;
@@ -284,14 +398,16 @@ function tick() {
 async function load() {
   try {
     const bust = `?t=${Date.now()}`;
-    const [z, d] = await Promise.all([
+    const [z, b, d] = await Promise.all([
       zones ? Promise.resolve(zones) : fetch("zones.json").then((r) => r.json()),
+      bonuses ? Promise.resolve(bonuses) : fetch("bonuses.json").then((r) => r.json()).catch(() => ({})),
       fetch(`worldquests.json${bust}`, { cache: "no-store" }).then((r) => {
         if (!r.ok) throw new Error(r.status);
         return r.json();
       }),
     ]);
     zones = z;
+    bonuses = b;
     data = d;
     failed = false;
   } catch (_) {
